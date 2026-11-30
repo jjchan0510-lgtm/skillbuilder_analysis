@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <title>Skill Builder</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #20271f;
+        --muted: #657064;
+        --line: #e4e6dc;
+        --paper: #fffefa;
+        --canvas: #f6f5f0;
+        --green: #2f684d;
+        --green-dark: #214c38;
+        --green-soft: #e8f1e9;
+        --orange: #e5a56d;
+        --shadow: 0 16px 44px rgb(34 49 37 / 7%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 87% 2%, rgb(229 165 109 / 12%), transparent 26rem),
+          var(--canvas);
+        color: var(--ink);
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 32px 0 72px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 48px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--green-dark);
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 31px;
+        height: 31px;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--green);
+        color: white;
+        font-size: 17px;
+      }
+
+      .time-note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 230px;
+        align-items: end;
+        gap: 30px;
+        margin: 0 auto 34px;
+        max-width: 860px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(42px, 6vw, 66px);
+        font-weight: 500;
+        letter-spacing: -0.055em;
+        line-height: 0.99;
+      }
+
+      .hero-copy {
+        max-width: 600px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .hero-stamp {
+        display: grid;
+        width: 136px;
+        height: 136px;
+        justify-self: end;
+        align-content: center;
+        border: 1px solid #dfe4d7;
+        border-radius: 50%;
+        color: var(--green);
+        text-align: center;
+        transform: rotate(8deg);
+      }
+
+      .hero-stamp strong {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 35px;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      .hero-stamp span {
+        margin-top: 6px;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        align-items: start;
+        gap: 22px;
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+
+      .survey {
+        display: grid;
+        gap: 14px;
+      }
+
+      .question-card,
+      .result-card,
+      .progress-card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .question-card {
+        padding: 23px 24px 21px;
+      }
+
+      .question-heading {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+
+      .question-number {
+        flex: 0 0 auto;
+        color: #a0a795;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .question-title {
+        font-size: 17px;
+        font-weight: 680;
+        letter-spacing: -0.02em;
+        line-height: 1.35;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .option {
+        position: relative;
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border: 1px solid #e8e9e1;
+        border-radius: 11px;
+        background: #fff;
+        color: #495247;
+        cursor: pointer;
+        font-size: 13px;
+        line-height: 1.35;
+        transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+      }
+
+      .option:hover {
+        border-color: #b6cbbb;
+        background: #fbfdf9;
+      }
+
+      .option:has(input:checked) {
+        border-color: #77a386;
+        background: var(--green-soft);
+        color: var(--green-dark);
+      }
+
+      .option input {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+        margin: 0;
+        accent-color: var(--green);
+      }
+
+      .option:focus-within {
+        outline: 3px solid rgb(47 104 77 / 20%);
+        outline-offset: 2px;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 20px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .progress-card {
+        padding: 21px;
+      }
+
+      .progress-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .progress-top h2 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 750;
+      }
+
+      .progress-count {
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .progress-track {
+        height: 7px;
+        overflow: hidden;
+        margin: 14px 0 10px;
+        border-radius: 10px;
+        background: #eceee7;
+      }
+
+      .progress-fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--green);
+        transition: width 180ms ease;
+      }
+
+      .progress-hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .submit-button,
+      .reset-button {
+        width: 100%;
+        border: 0;
+        border-radius: 11px;
+        cursor: pointer;
+        font-weight: 750;
+        transition: background 140ms ease, transform 140ms ease;
+      }
+
+      .submit-button {
+        min-height: 48px;
+        margin-top: 17px;
+        background: var(--green);
+        color: white;
+      }
+
+      .submit-button:hover:not(:disabled) {
+        background: var(--green-dark);
+        transform: translateY(-1px);
+      }
+
+      .submit-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      .result-card {
+        padding: 21px;
+        border-color: #d7e4d7;
+        background: #f2f7f0;
+      }
+
+      .result-card[hidden] {
+        display: none;
+      }
+
+      .result-label {
+        margin: 0 0 7px;
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .result-card h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 1.08;
+      }
+
+      .result-description {
+        margin: 10px 0 16px;
+        color: #59665a;
+        font-size: 13px;
+      }
+
+      .result-card h3 {
+        margin: 0 0 9px;
+        color: #566154;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .selection-list {
+        display: grid;
+        max-height: 42vh;
+        gap: 12px;
+        overflow-y: auto;
+      }
+
+      .selection-item {
+        padding-top: 10px;
+        border-top: 1px solid #dfe8dc;
+      }
+
+      .selection-item h4 {
+        margin: 0 0 5px;
+        color: #3e4c40;
+        font-size: 12px;
+      }
+
+      .selection-item ul {
+        margin: 0;
+        padding-left: 17px;
+        color: #59665a;
+        font-size: 11px;
+      }
+
+      .category-scores {
+        display: grid;
+        gap: 9px;
+        margin-bottom: 18px;
+      }
+
+      .category-score {
+        display: grid;
+        grid-template-columns: 78px 1fr 22px;
+        align-items: center;
+        gap: 8px;
+        color: #495549;
+        font-size: 11px;
+      }
+
+      .category-track {
+        height: 6px;
+        overflow: hidden;
+        border-radius: 5px;
+        background: #e1e9df;
+      }
+
+      .category-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: var(--green);
+      }
+
+      .category-value {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .reset-button {
+        min-height: 40px;
+        margin-top: 15px;
+        border: 1px solid #d2dfd1;
+        background: transparent;
+        color: var(--green-dark);
+        font-size: 12px;
+      }
+
+      .reset-button:hover {
+        background: #e8f1e7;
+      }
+
+      .footnote {
+        max-width: 1040px;
+        margin: 18px auto 0;
+        color: #7a8277;
+        font-size: 11px;
+      }
+
+      @media (max-width: 780px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-stamp {
+          display: none;
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: static;
+          grid-row: 1;
+        }
+
+        .progress-card {
+          padding: 17px;
+        }
+
+        .survey {
+          grid-row: 2;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .page {
+          width: min(100% - 24px, 440px);
+          padding-top: 19px;
+        }
+
+        .topbar {
+          margin-bottom: 36px;
+        }
+
+        .time-note {
+          font-size: 11px;
+        }
+
+        .hero {
+          gap: 0;
+          margin-bottom: 25px;
+        }
+
+        .hero-copy {
+          font-size: 14px;
+        }
+
+        .question-card {
+          padding: 19px 16px;
+        }
+
+        .options {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> Skill Builder</div>
+        <span class="time-note">10 questions · assessment checklist</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Student interview</p>
+          <h1 id="page-title">Assessment checklist.</h1>
+          <p class="hero-copy">
+            Choose one option for each of questions 1–8. For questions 9 and 10, select
+            every option that applies.
+          </p>
+        </div>
+        <div class="hero-stamp" aria-hidden="true"><strong>10</strong><span>questions</span></div>
+      </section>
+
+      <div class="layout">
+        <form class="survey" id="survey-form">
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">01</span><span class="question-title">Receive the handbook and materials.</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="q1" value="Well-prepared" /> Well-prepared</label>
+              <label class="option"><input type="radio" name="q1" value="With some missing" /> With some missing</label>
+              <label class="option"><input type="radio" name="q1" value="Poor preparation" /> Poor preparation</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">02</span><span class="question-title">Self-introduction</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="q2" value="Confident and with elaboration" /> Confident and with elaboration</label>
+              <label class="option"><input type="radio" name="q2" value="Fair" /> Fair</label>
+              <label class="option"><input type="radio" name="q2" value="Poor" /> Poor</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">03</span><span class="question-title">Please describe one of your successes in Primary School.</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="q3" value="With examples or other elaboration" /> With examples or other elaboration</label>
+              <label class="option"><input type="radio" name="q3" value="Without explanation" /> Without explanation</label>
+              <label class="option"><input type="radio" name="q3" value="Can’t answer" /> Can’t answer</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">04</span><span class="question-title">Please describe one of your strengths.</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="q4" value="With examples or other elaboration" /> With examples or other elaboration</label>
+              <label class="option"><input type="radio" name="q4" value="Without explanation" /> Without explanation</label>
+              <label class="option"><input type="radio" name="q4" value="Can’t answer" /> Can’t answer</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">05</span><span class="question-title">Please tell me your short- and long-term goals.</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="q5" value="Understands the difference between short- and long-term goals" /> Understands the difference between short- and long-term goals</label>
+              <label class="option"><input type="radio" name="q5" value="Does not understand the difference" /> Does not understand the difference</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">06</span><span class="question-title">Please tell me what you will do to achieve your goals.</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="q6" value="Reasonable and logical" /> Reasonable and logical</label>
+              <label class="option"><input type="radio" name="q6" value="Not logical" /> Not logical</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">07</span><span class="question-title">Please tell me what resources you might need to achieve your goals.</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="q7" value="Reasonable and logical" /> Reasonable and logical</label>
+              <label class="option"><input type="radio" name="q7" value="Not logical" /> Not logical</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">08</span><span class="question-title">Please tell me who might support you to achieve your goals.</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="q8" value="Reasonable and logical" /> Reasonable and logical</label>
+              <label class="option"><input type="radio" name="q8" value="Not logical" /> Not logical</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">09</span><span class="question-title">Performance in task</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q9" value="Can answer with an idea, even if it doesn’t make sense" /> Can answer with an idea, even if it doesn’t make sense</label>
+              <label class="option"><input type="checkbox" name="q9" value="Can describe the idea and you understand" /> Can describe the idea and you understand</label>
+              <label class="option"><input type="checkbox" name="q9" value="Can explain the reason behind the idea (you can guide them to ask “why”)" /> Can explain the reason behind the idea (you can guide them to ask “why”)</label>
+              <label class="option"><input type="checkbox" name="q9" value="Can consider different stakeholders’ aspects" /> Can consider different stakeholders’ aspects</label>
+              <label class="option"><input type="checkbox" name="q9" value="Can define appropriate success criteria or expected outcomes (you can guide them to ask directly)" /> Can define appropriate success criteria or expected outcomes (you can guide them to ask directly)</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend class="question-heading">
+              <span class="question-number">10</span><span class="question-title">Observation</span>
+            </legend>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="q10" value="Can focus on listening for a short period without interrupting" /> Can focus on listening for a short period without interrupting</label>
+              <label class="option"><input type="checkbox" name="q10" value="Voices out when they do not understand your question" /> Voices out when they do not understand your question</label>
+              <label class="option"><input type="checkbox" name="q10" value="Asks when they do not understand your question" /> Asks when they do not understand your question</label>
+              <label class="option"><input type="checkbox" name="q10" value="Stays focused while receiving information" /> Stays focused while receiving information</label>
+              <label class="option"><input type="checkbox" name="q10" value="Records key information while you describe the social issue" /> Records key information while you describe the social issue</label>
+              <label class="option"><input type="checkbox" name="q10" value="Keeps eye contact or uses other body language toward the speaker" /> Keeps eye contact or uses other body language toward the speaker</label>
+              <label class="option"><input type="checkbox" name="q10" value="Speaks clearly" /> Speaks clearly</label>
+              <label class="option"><input type="checkbox" name="q10" value="Behaves appropriately and is willing to answer your questions" /> Behaves appropriately and is willing to answer your questions</label>
+              <label class="option"><input type="checkbox" name="q10" value="Uses appropriate language" /> Uses appropriate language</label>
+              <label class="option"><input type="checkbox" name="q10" value="Uses appropriate tone and body language" /> Uses appropriate tone and body language</label>
+              <label class="option"><input type="checkbox" name="q10" value="Interprets tone when hearing different examples and responds appropriately" /> Interprets tone when hearing different examples and responds appropriately</label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="sidebar" aria-label="Survey progress and results">
+          <section class="progress-card">
+            <div class="progress-top">
+              <h2>Assessment progress</h2>
+              <span class="progress-count" id="progress-count">0 / 10</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="progress-hint" id="progress-hint">Choose one answer for questions 1–8; select all that apply for 9–10.</p>
+            <button class="submit-button" id="submit-button" type="submit" form="survey-form" disabled>View summary <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="result-card" id="result-card" aria-live="polite" hidden>
+            <p class="result-label">Assessment summary</p>
+            <h2 id="result-title"></h2>
+            <p class="result-description" id="result-description"></p>
+            <h3>Category levels</h3>
+            <div class="category-scores" id="category-scores"></div>
+            <h3>Selected responses</h3>
+            <div class="selection-list" id="selection-list"></div>
+            <button class="reset-button" id="reset-button" type="button">Clear assessment</button>
+          </section>
+        </aside>
+      </div>
+
+      <p class="footnote">Questions 1–8 are single-choice. Questions 9–10 allow multiple selections.</p>
+    </main>
+
+    <script>
+      const categories = ["Listening", "Speaking", "Creativity", "Planning"];
+      const rubric = {
+        q1: {
+          "Well-prepared": { Listening: 2, Planning: 3 },
+          "With some missing": { Listening: 2, Planning: 3 },
+          "Poor preparation": { Listening: 2 },
+        },
+        q2: {
+          "Confident and with elaboration": { Speaking: 8, Planning: 3 },
+          Fair: { Speaking: 3 },
+        },
+        q3: {
+          "With examples or other elaboration": { Speaking: 8, Planning: 2 },
+          "Without explanation": { Planning: 2 },
+        },
+        q4: {
+          "With examples or other elaboration": { Speaking: 8, Planning: 4 },
+          "Without explanation": { Planning: 4 },
+        },
+        q5: {
+          "Understands the difference between short- and long-term goals": { Planning: 6 },
+        },
+        q6: {
+          "Reasonable and logical": { Planning: 7 },
+        },
+        q7: {
+          "Reasonable and logical": { Planning: 9 },
+        },
+        q8: {
+          "Reasonable and logical": { Planning: 10 },
+        },
+        q9: {
+          "Can answer with an idea, even if it doesn’t make sense": { Creativity: 1 },
+          "Can describe the idea and you understand": { Creativity: 2 },
+          "Can explain the reason behind the idea (you can guide them to ask “why”)": {
+            Creativity: 5,
+          },
+          "Can consider different stakeholders’ aspects": { Creativity: 6 },
+          "Can define appropriate success criteria or expected outcomes (you can guide them to ask directly)": {
+            Creativity: 8,
+          },
+        },
+        q10: {
+          "Can focus on listening for a short period without interrupting": {
+            Listening: 1,
+            Speaking: 2,
+          },
+          "Voices out when they do not understand your question": { Listening: 3 },
+          "Asks when they do not understand your question": {
+            Speaking: 4,
+            Creativity: 4,
+          },
+          "Stays focused while receiving information": { Listening: 4 },
+          "Records key information while you describe the social issue": { Listening: 6 },
+          "Keeps eye contact or uses other body language toward the speaker": { Listening: 7 },
+          "Speaks clearly": { Speaking: 1 },
+          "Behaves appropriately and is willing to answer your questions": {
+            Speaking: 5,
+            Planning: 5,
+          },
+          "Uses appropriate language": { Speaking: 6 },
+          "Uses appropriate tone and body language": {
+            Speaking: 7,
+            Creativity: 3,
+          },
+          "Interprets tone when hearing different examples and responds appropriately": {
+            Listening: 10,
+            Speaking: 10,
+          },
+        },
+      };
+
+      const form = document.querySelector("#survey-form");
+      const answerInputs = [...form.querySelectorAll('input[type="checkbox"], input[type="radio"]')];
+      const progressCount = document.querySelector("#progress-count");
+      const progressFill = document.querySelector("#progress-fill");
+      const progressTrack = document.querySelector("#progress-track");
+      const progressHint = document.querySelector("#progress-hint");
+      const submitButton = document.querySelector("#submit-button");
+      const resultCard = document.querySelector("#result-card");
+      const resultTitle = document.querySelector("#result-title");
+      const resultDescription = document.querySelector("#result-description");
+      const categoryScores = document.querySelector("#category-scores");
+      const selectionList = document.querySelector("#selection-list");
+      const resetButton = document.querySelector("#reset-button");
+      let hasSubmitted = false;
+
+      function getSelectionsCount() {
+        return answerInputs.filter((input) => input.checked).length;
+      }
+
+      function getAnsweredCount() {
+        return new Set(
+          answerInputs.filter((input) => input.checked).map((input) => input.name),
+        ).size;
+      }
+
+      function getCategoryScores() {
+        const scores = Object.fromEntries(categories.map((category) => [category, 0]));
+        for (const input of answerInputs) {
+          if (!input.checked) continue;
+          const levels = rubric[input.name][input.value] || {};
+          for (const [category, level] of Object.entries(levels)) {
+            scores[category] = Math.max(scores[category], level);
+          }
+        }
+        return scores;
+      }
+
+      function renderResults() {
+        const selected = getSelectionsCount();
+        const answered = getAnsweredCount();
+        const scores = getCategoryScores();
+        resultTitle.textContent = "Category scores";
+        resultDescription.textContent =
+          `${selected} answer${selected === 1 ? "" : "s"} selected across ${answered} of 10 questions. Each score is the highest selected level in that category; levels are not added together.`;
+        categoryScores.replaceChildren();
+
+        for (const category of categories) {
+          const row = document.createElement("div");
+          row.className = "category-score";
+
+          const label = document.createElement("span");
+          label.textContent = category;
+
+          const track = document.createElement("span");
+          track.className = "category-track";
+          track.setAttribute("aria-hidden", "true");
+
+          const fill = document.createElement("span");
+          fill.className = "category-fill";
+          fill.style.display = "block";
+          fill.style.width = `${(scores[category] / 10) * 100}%`;
+          track.append(fill);
+
+          const value = document.createElement("span");
+          value.className = "category-value";
+          value.textContent = scores[category];
+
+          row.append(label, track, value);
+          categoryScores.append(row);
+        }
+
+        selectionList.replaceChildren();
+
+        for (const question of form.querySelectorAll(".question-card")) {
+          const item = document.createElement("section");
+          item.className = "selection-item";
+
+          const heading = document.createElement("h4");
+          heading.textContent = question.querySelector(".question-title").textContent;
+          item.append(heading);
+
+          const selectedOptions = [...question.querySelectorAll("input:checked")];
+          if (selectedOptions.length === 0) {
+            const none = document.createElement("p");
+            none.textContent = "No options selected";
+            item.append(none);
+          } else {
+            const list = document.createElement("ul");
+            for (const option of selectedOptions) {
+              const answer = document.createElement("li");
+              const label = option.closest("label").textContent.trim();
+              const levels = rubric[option.name][option.value] || {};
+              const scoreText = Object.keys(levels).length
+                ? Object.entries(levels).map(([category, level]) => `${category} ${level}`).join(" · ")
+                : "Level 0";
+              answer.textContent = `${label} — ${scoreText}`;
+              list.append(answer);
+            }
+            item.append(list);
+          }
+          selectionList.append(item);
+        }
+
+        resultCard.hidden = false;
+      }
+
+      function updateProgress() {
+        const selected = getSelectionsCount();
+        const answered = getAnsweredCount();
+        const percentage = (answered / 10) * 100;
+        progressCount.textContent = `${answered} / 10`;
+        progressFill.style.width = `${percentage}%`;
+        progressTrack.setAttribute("aria-valuenow", answered);
+        submitButton.disabled = selected === 0;
+        progressHint.textContent = selected === 0
+          ? "Choose one answer for questions 1–8; select all that apply for 9–10."
+          : `${selected} answer${selected === 1 ? "" : "s"} selected. Questions 9–10 allow multiple selections.`;
+
+        if (hasSubmitted && selected > 0) renderResults();
+        if (selected === 0) {
+          hasSubmitted = false;
+          resultCard.hidden = true;
+        }
+      }
+
+      form.addEventListener("change", updateProgress);
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (getSelectionsCount() === 0) return;
+        hasSubmitted = true;
+        renderResults();
+        resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      resetButton.addEventListener("click", () => {
+        form.reset();
+        hasSubmitted = false;
+        resultCard.hidden = true;
+        updateProgress();
+        document.querySelector("#page-title").scrollIntoView({ behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
