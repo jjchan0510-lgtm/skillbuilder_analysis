@@ -957,8 +957,7 @@
             method: "POST",
             mode: "no-cors",
             credentials: "include",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
+            body: new URLSearchParams(payload),
           });
           submissionStatus.textContent = "Request sent. This page cannot confirm that Google Sheets saved it.";
         } catch {
