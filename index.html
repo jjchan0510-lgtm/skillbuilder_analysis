@@ -226,6 +226,13 @@
         line-height: 1.35;
       }
 
+      .question-prompt {
+        margin: -5px 0 15px 24px;
+        color: var(--muted);
+        font-size: 14px;
+        font-style: italic;
+      }
+
       .options {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -573,12 +580,13 @@
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">01</span><span class="question-title">Receive the book to be shared and other materials.</span>
+              <span class="question-number">01</span><span class="question-title">Preparation</span>
             </legend>
+            <p class="question-prompt">Has the student brought the book and required materials?</p>
             <div class="options">
-              <label class="option"><input type="radio" name="q1" value="Well-prepared" /> Well-prepared</label>
-              <label class="option"><input type="radio" name="q1" value="With some missing" /> With some missing</label>
-              <label class="option"><input type="radio" name="q1" value="Poor preparation" /> Poor preparation</label>
+              <label class="option"><input type="radio" name="q1" value="All items ready" /> All items ready</label>
+              <label class="option"><input type="radio" name="q1" value="Some items missing" /> Some items missing</label>
+              <label class="option"><input type="radio" name="q1" value="Most or all items missing" /> Most or all items missing</label>
             </div>
           </fieldset>
 
@@ -586,115 +594,126 @@
             <legend class="question-heading">
               <span class="question-number">02</span><span class="question-title">Self-introduction</span>
             </legend>
+            <p class="question-prompt">How well does the student introduce themselves?</p>
             <div class="options">
-              <label class="option"><input type="radio" name="q2" value="Confident and with elaboration" /> Confident and with elaboration</label>
-              <label class="option"><input type="radio" name="q2" value="Fair" /> Fair</label>
-              <label class="option"><input type="radio" name="q2" value="Poor" /> Poor</label>
+              <label class="option"><input type="radio" name="q2" value="Confident and detailed" /> Confident and detailed</label>
+              <label class="option"><input type="radio" name="q2" value="Adequate" /> Adequate</label>
+              <label class="option"><input type="radio" name="q2" value="Limited" /> Limited</label>
             </div>
           </fieldset>
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">03</span><span class="question-title">Performance of Book sharing</span>
+              <span class="question-number">03</span><span class="question-title">Book Sharing</span>
             </legend>
+            <p class="question-prompt">How well does the student discuss the book?</p>
             <div class="options">
-              <label class="option"><input type="radio" name="q3" value="Clearly and confidently explains the main content of the book and shares thoughtful personal feelings or takeaways after reading." /> Clearly and confidently explains the main content of the book and shares thoughtful personal feelings or takeaways after reading.</label>
-              <label class="option"><input type="radio" name="q3" value="Briefly explains the basic content of the book with simple personal feelings, though details or depth are limited." /> Briefly explains the basic content of the book with simple personal feelings, though details or depth are limited.</label>
-              <label class="option"><input type="radio" name="q3" value="Shows little familiarity with the book; struggles to summarize the content or express personal feelings after reading." /> Shows little familiarity with the book; struggles to summarize the content or express personal feelings after reading.</label>
+              <label class="option"><input type="radio" name="q3" value="Clear, confident summary with thoughtful reflections" /> Clear, confident summary with thoughtful reflections</label>
+              <label class="option"><input type="radio" name="q3" value="Basic summary with simple reflections" /> Basic summary with simple reflections</label>
+              <label class="option"><input type="radio" name="q3" value="Difficulty summarising or sharing reflections" /> Difficulty summarising or sharing reflections</label>
             </div>
           </fieldset>
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">04</span><span class="question-title">Please describe one of your successes in Primary School.</span>
+              <span class="question-number">04</span><span class="question-title">Past Achievement</span>
             </legend>
+            <p class="question-prompt">Describe one achievement from primary school.</p>
             <div class="options">
-              <label class="option"><input type="radio" name="q4" value="With examples or other elaboration" /> With examples or other elaboration</label>
-              <label class="option"><input type="radio" name="q4" value="Without explanation" /> Without explanation</label>
-              <label class="option"><input type="radio" name="q4" value="Can’t answer" /> Can’t answer</label>
+              <label class="option"><input type="radio" name="q4" value="Gives an example or further details" /> Gives an example or further details</label>
+              <label class="option"><input type="radio" name="q4" value="States an achievement without details" /> States an achievement without details</label>
+              <label class="option"><input type="radio" name="q4" value="Unable to answer" /> Unable to answer</label>
             </div>
           </fieldset>
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">05</span><span class="question-title">Please describe one of your strengths.</span>
+              <span class="question-number">05</span><span class="question-title">Personal Strength</span>
             </legend>
+            <p class="question-prompt">Describe one of your strengths.</p>
             <div class="options">
-              <label class="option"><input type="radio" name="q5" value="With examples or other elaboration" /> With examples or other elaboration</label>
-              <label class="option"><input type="radio" name="q5" value="Without explanation" /> Without explanation</label>
-              <label class="option"><input type="radio" name="q5" value="Can’t answer" /> Can’t answer</label>
+              <label class="option"><input type="radio" name="q5" value="Gives an example or further details" /> Gives an example or further details</label>
+              <label class="option"><input type="radio" name="q5" value="States a strength without details" /> States a strength without details</label>
+              <label class="option"><input type="radio" name="q5" value="Unable to answer" /> Unable to answer</label>
             </div>
           </fieldset>
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">06</span><span class="question-title">Please tell me your short- and long-term goals.</span>
+              <span class="question-number">06</span><span class="question-title">Goal Setting</span>
             </legend>
+            <p class="question-prompt">What are your short-term and long-term goals?</p>
             <div class="options">
-              <label class="option"><input type="radio" name="q6" value="Understands the difference between short- and long-term goals" /> Understands the difference between short- and long-term goals</label>
-              <label class="option"><input type="radio" name="q6" value="Does not understand the difference" /> Does not understand the difference</label>
+              <label class="option"><input type="radio" name="q6" value="Distinguishes between short-term and long-term goals" /> Distinguishes between short-term and long-term goals</label>
+              <label class="option"><input type="radio" name="q6" value="Does not distinguish between them" /> Does not distinguish between them</label>
             </div>
           </fieldset>
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">07</span><span class="question-title">Please tell me what you will do to achieve your goals.</span>
+              <span class="question-number">07</span><span class="question-title">Action Plan</span>
             </legend>
+            <p class="question-prompt">What will you do to achieve your goals?</p>
             <div class="options">
-              <label class="option"><input type="radio" name="q7" value="Reasonable and logical" /> Reasonable and logical</label>
-              <label class="option"><input type="radio" name="q7" value="Not logical" /> Not logical</label>
+              <label class="option"><input type="radio" name="q7" value="Gives realistic, logical steps" /> Gives realistic, logical steps</label>
+              <label class="option"><input type="radio" name="q7" value="Gives unclear or illogical steps" /> Gives unclear or illogical steps</label>
             </div>
           </fieldset>
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">08</span><span class="question-title">Please tell me what resources you might need to achieve your goals.</span>
+              <span class="question-number">08</span><span class="question-title">Resources</span>
             </legend>
+            <p class="question-prompt">What resources will you need to achieve your goals?</p>
             <div class="options">
-              <label class="option"><input type="radio" name="q8" value="Reasonable and logical" /> Reasonable and logical</label>
-              <label class="option"><input type="radio" name="q8" value="Not logical" /> Not logical</label>
+              <label class="option"><input type="radio" name="q8" value="Identifies suitable resources" /> Identifies suitable resources</label>
+              <label class="option"><input type="radio" name="q8" value="Does not identify suitable resources" /> Does not identify suitable resources</label>
             </div>
           </fieldset>
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">09</span><span class="question-title">Please tell me who might support you to achieve your goals.</span>
+              <span class="question-number">09</span><span class="question-title">Support</span>
             </legend>
+            <p class="question-prompt">Who could help you achieve your goals?</p>
             <div class="options">
-              <label class="option"><input type="radio" name="q9" value="Reasonable and logical" /> Reasonable and logical</label>
-              <label class="option"><input type="radio" name="q9" value="Not logical" /> Not logical</label>
+              <label class="option"><input type="radio" name="q9" value="Identifies suitable people" /> Identifies suitable people</label>
+              <label class="option"><input type="radio" name="q9" value="Does not identify suitable people" /> Does not identify suitable people</label>
             </div>
           </fieldset>
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">10</span><span class="question-title">Performance in task</span>
+              <span class="question-number">10</span><span class="question-title">Task Performance</span>
             </legend>
+            <p class="question-prompt">Which skills does the student demonstrate? Select all that apply.</p>
             <div class="options">
-              <label class="option"><input type="checkbox" name="q10" value="Can answer with an idea, even if it doesn’t make sense" /> Can answer with an idea, even if it doesn’t make sense</label>
-              <label class="option"><input type="checkbox" name="q10" value="Can describe the idea and you understand" /> Can describe the idea and you understand</label>
-              <label class="option"><input type="checkbox" name="q10" value="Can explain the reason behind the idea (you can guide them to ask “why”)" /> Can explain the reason behind the idea (you can guide them to ask “why”)</label>
-              <label class="option"><input type="checkbox" name="q10" value="Can consider different stakeholders’ aspects" /> Can consider different stakeholders’ aspects</label>
-              <label class="option"><input type="checkbox" name="q10" value="Can define appropriate success criteria or expected outcomes (you can guide them to ask directly)" /> Can define appropriate success criteria or expected outcomes (you can guide them to ask directly)</label>
+              <label class="option"><input type="checkbox" name="q10" value="Suggests an idea, even if impractical" /> Suggests an idea, even if impractical</label>
+              <label class="option"><input type="checkbox" name="q10" value="Describes the idea clearly" /> Describes the idea clearly</label>
+              <label class="option"><input type="checkbox" name="q10" value="Explains the reasoning behind the idea" /> Explains the reasoning behind the idea*</label>
+              <label class="option"><input type="checkbox" name="q10" value="Considers different stakeholders’ perspectives" /> Considers different stakeholders’ perspectives</label>
+              <label class="option"><input type="checkbox" name="q10" value="Identifies suitable success criteria or expected outcomes" /> Identifies suitable success criteria or expected outcomes*</label>
             </div>
+            <p class="question-prompt">* Prompting is allowed for explaining reasoning and identifying success criteria or expected outcomes.</p>
           </fieldset>
 
           <fieldset class="question-card">
             <legend class="question-heading">
-              <span class="question-number">11</span><span class="question-title">Observation</span>
+              <span class="question-number">11</span><span class="question-title">Observations</span>
             </legend>
+            <p class="question-prompt">Which behaviours does the student demonstrate? Select all that apply.</p>
             <div class="options">
-              <label class="option"><input type="checkbox" name="q11" value="Can focus on listening for a short period without interrupting" /> Can focus on listening for a short period without interrupting</label>
-              <label class="option"><input type="checkbox" name="q11" value="Voices out when they do not understand your question" /> Voices out when they do not understand your question</label>
-              <label class="option"><input type="checkbox" name="q11" value="Asks when they do not understand your question" /> Asks when they do not understand your question</label>
+              <label class="option"><input type="checkbox" name="q11" value="Listens briefly without interrupting" /> Listens briefly without interrupting</label>
+              <label class="option"><input type="checkbox" name="q11" value="States when a question is unclear" /> States when a question is unclear</label>
+              <label class="option"><input type="checkbox" name="q11" value="Asks for clarification" /> Asks for clarification</label>
               <label class="option"><input type="checkbox" name="q11" value="Stays focused while receiving information" /> Stays focused while receiving information</label>
-              <label class="option"><input type="checkbox" name="q11" value="Records key information while you describe the social issue" /> Records key information while you describe the social issue</label>
-              <label class="option"><input type="checkbox" name="q11" value="Keeps eye contact or uses other body language toward the speaker" /> Keeps eye contact or uses other body language toward the speaker</label>
+              <label class="option"><input type="checkbox" name="q11" value="Notes key information about the social issue" /> Notes key information about the social issue</label>
+              <label class="option"><input type="checkbox" name="q11" value="Shows attention through eye contact or body language" /> Shows attention through eye contact or body language</label>
               <label class="option"><input type="checkbox" name="q11" value="Speaks clearly" /> Speaks clearly</label>
-              <label class="option"><input type="checkbox" name="q11" value="Behaves appropriately and is willing to answer your questions" /> Behaves appropriately and is willing to answer your questions</label>
+              <label class="option"><input type="checkbox" name="q11" value="Behaves appropriately and responds willingly" /> Behaves appropriately and responds willingly</label>
               <label class="option"><input type="checkbox" name="q11" value="Uses appropriate language" /> Uses appropriate language</label>
               <label class="option"><input type="checkbox" name="q11" value="Uses appropriate tone and body language" /> Uses appropriate tone and body language</label>
-              <label class="option"><input type="checkbox" name="q11" value="Interprets tone when hearing different examples and responds appropriately" /> Interprets tone when hearing different examples and responds appropriately</label>
+              <label class="option"><input type="checkbox" name="q11" value="Recognises tone and responds appropriately" /> Recognises tone and responds appropriately</label>
             </div>
           </fieldset>
         </form>
@@ -735,70 +754,73 @@
       const categories = ["Listening", "Speaking", "Creativity", "Planning"];
       const rubric = {
         q1: {
-          "Well-prepared": { Listening: 2, Planning: 3 },
-          "With some missing": { Listening: 2, Planning: 3 },
-          "Poor preparation": { Listening: 2 },
+          "All items ready": { Listening: 2, Planning: 3 },
+          "Some items missing": { Listening: 2, Planning: 3 },
+          "Most or all items missing": { Listening: 2 },
         },
         q2: {
-          "Confident and with elaboration": { Speaking: 8, Planning: 3 },
-          Fair: { Speaking: 3 },
+          "Confident and detailed": { Speaking: 8, Planning: 3 },
+          Adequate: { Speaking: 3 },
+          Limited: {},
         },
         q3: {
-          "Clearly and confidently explains the main content of the book and shares thoughtful personal feelings or takeaways after reading.": {
+          "Clear, confident summary with thoughtful reflections": {
             Speaking: 8,
             Planning: 3,
           },
-          "Briefly explains the basic content of the book with simple personal feelings, though details or depth are limited.": {
+          "Basic summary with simple reflections": {
             Speaking: 3,
           },
-          "Shows little familiarity with the book; struggles to summarize the content or express personal feelings after reading.": {},
+          "Difficulty summarising or sharing reflections": {},
         },
         q4: {
-          "With examples or other elaboration": { Speaking: 8, Planning: 2 },
-          "Without explanation": { Planning: 2 },
+          "Gives an example or further details": { Speaking: 8, Planning: 2 },
+          "States an achievement without details": { Planning: 2 },
+          "Unable to answer": {},
         },
         q5: {
-          "With examples or other elaboration": { Speaking: 8, Planning: 4 },
-          "Without explanation": { Planning: 4 },
+          "Gives an example or further details": { Speaking: 8, Planning: 4 },
+          "States a strength without details": { Planning: 4 },
+          "Unable to answer": {},
         },
         q6: {
-          "Understands the difference between short- and long-term goals": { Planning: 6 },
+          "Distinguishes between short-term and long-term goals": { Planning: 6 },
         },
         q7: {
-          "Reasonable and logical": { Planning: 7 },
+          "Gives realistic, logical steps": { Planning: 7 },
         },
         q8: {
-          "Reasonable and logical": { Planning: 9 },
+          "Identifies suitable resources": { Planning: 9 },
         },
         q9: {
-          "Reasonable and logical": { Planning: 10 },
+          "Identifies suitable people": { Planning: 10 },
         },
         q10: {
-          "Can answer with an idea, even if it doesn’t make sense": { Creativity: 1 },
-          "Can describe the idea and you understand": { Creativity: 2 },
-          "Can explain the reason behind the idea (you can guide them to ask “why”)": {
+          "Suggests an idea, even if impractical": { Creativity: 1 },
+          "Describes the idea clearly": { Creativity: 2 },
+          "Explains the reasoning behind the idea": {
             Creativity: 5,
           },
-          "Can consider different stakeholders’ aspects": { Creativity: 6 },
-          "Can define appropriate success criteria or expected outcomes (you can guide them to ask directly)": {
+          "Considers different stakeholders’ perspectives": { Creativity: 6 },
+          "Identifies suitable success criteria or expected outcomes": {
             Creativity: 8,
           },
         },
         q11: {
-          "Can focus on listening for a short period without interrupting": {
+          "Listens briefly without interrupting": {
             Listening: 1,
             Speaking: 2,
           },
-          "Voices out when they do not understand your question": { Listening: 3 },
-          "Asks when they do not understand your question": {
+          "States when a question is unclear": { Listening: 3 },
+          "Asks for clarification": {
             Speaking: 4,
             Creativity: 4,
           },
           "Stays focused while receiving information": { Listening: 4 },
-          "Records key information while you describe the social issue": { Listening: 6 },
-          "Keeps eye contact or uses other body language toward the speaker": { Listening: 7 },
+          "Notes key information about the social issue": { Listening: 6 },
+          "Shows attention through eye contact or body language": { Listening: 7 },
           "Speaks clearly": { Speaking: 1 },
-          "Behaves appropriately and is willing to answer your questions": {
+          "Behaves appropriately and responds willingly": {
             Speaking: 5,
             Planning: 5,
           },
@@ -807,7 +829,7 @@
             Speaking: 7,
             Creativity: 3,
           },
-          "Interprets tone when hearing different examples and responds appropriately": {
+          "Recognises tone and responds appropriately": {
             Listening: 10,
             Speaking: 10,
           },
