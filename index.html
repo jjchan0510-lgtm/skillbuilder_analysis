@@ -168,6 +168,42 @@
         padding: 23px 24px 21px;
       }
 
+      .registration-input {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 12px;
+        border: 1px solid #dfe3d8;
+        border-radius: 9px;
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .registration-input:focus {
+        border-color: #77a386;
+        outline: 3px solid rgb(47 104 77 / 20%);
+        outline-offset: 2px;
+      }
+
+      .registration-summary {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 0 16px;
+        color: #495549;
+        font-size: 13px;
+      }
+
+      .registration-summary span {
+        overflow-wrap: anywhere;
+        text-align: right;
+      }
+
+      .submission-status {
+        margin: 0 0 16px;
+        color: #59665a;
+        font-size: 12px;
+      }
+
       .question-heading {
         display: flex;
         align-items: baseline;
@@ -528,6 +564,13 @@
 
       <div class="layout">
         <form class="survey" id="survey-form">
+          <fieldset class="question-card registration-card">
+            <legend class="question-heading">
+              <span class="question-number">ID</span><span class="question-title">Registration Number</span>
+            </legend>
+            <input class="registration-input" id="registration-number" name="registrationNumber" type="text" autocomplete="off" required />
+          </fieldset>
+
           <fieldset class="question-card">
             <legend class="question-heading">
               <span class="question-number">01</span><span class="question-title">Receive the handbook and materials.</span>
@@ -662,6 +705,8 @@
             <p class="result-label">Assessment summary</p>
             <h2 id="result-title"></h2>
             <p class="result-description" id="result-description"></p>
+            <p class="registration-summary"><strong>Registration Number</strong><span id="result-registration"></span></p>
+            <p class="submission-status" id="submission-status" role="status" aria-live="polite"></p>
             <h3>Category levels</h3>
             <div class="category-scores" id="category-scores"></div>
             <h3>Selected responses</h3>
@@ -675,6 +720,7 @@
     </main>
 
     <script>
+      const appsScriptUrl = "https://script.google.com/a/macros/cwcc.edu.hk/s/AKfycbzz-rqBL-NmXkGM-pcYNTXfkXAjn-qKOf3V-SbDVCy4b-d7rn3wI6NO4ErcWX3fPclZ/exec";
       const categories = ["Listening", "Speaking", "Creativity", "Planning"];
       const rubric = {
         q1: {
@@ -749,6 +795,7 @@
 
       const form = document.querySelector("#survey-form");
       const answerInputs = [...form.querySelectorAll('input[type="checkbox"], input[type="radio"]')];
+      const registrationInput = form.querySelector("#registration-number");
       const progressCount = document.querySelector("#progress-count");
       const progressFill = document.querySelector("#progress-fill");
       const progressTrack = document.querySelector("#progress-track");
@@ -757,10 +804,14 @@
       const resultCard = document.querySelector("#result-card");
       const resultTitle = document.querySelector("#result-title");
       const resultDescription = document.querySelector("#result-description");
+      const resultRegistration = document.querySelector("#result-registration");
+      const submissionStatus = document.querySelector("#submission-status");
       const categoryScores = document.querySelector("#category-scores");
       const selectionList = document.querySelector("#selection-list");
       const resetButton = document.querySelector("#reset-button");
       let hasSubmitted = false;
+      let isSubmitting = false;
+      let lastSubmittedPayload = "";
 
       function getSelectionsCount() {
         return answerInputs.filter((input) => input.checked).length;
@@ -784,10 +835,22 @@
         return scores;
       }
 
+      function getAssessmentPayload() {
+        const scores = getCategoryScores();
+        return {
+          registrationNumber: registrationInput.value.trim(),
+          listening: scores.Listening,
+          speaking: scores.Speaking,
+          creativity: scores.Creativity,
+          planning: scores.Planning,
+        };
+      }
+
       function renderResults() {
         const selected = getSelectionsCount();
         const answered = getAnsweredCount();
         const scores = getCategoryScores();
+        resultRegistration.textContent = registrationInput.value.trim();
         resultTitle.textContent = "Category scores";
         resultDescription.textContent =
           `${selected} answer${selected === 1 ? "" : "s"} selected across ${answered} of 10 questions. Each score is the highest selected level in that category; levels are not added together.`;
@@ -820,7 +883,7 @@
 
         selectionList.replaceChildren();
 
-        for (const question of form.querySelectorAll(".question-card")) {
+        for (const question of form.querySelectorAll(".question-card:not(.registration-card)")) {
           const item = document.createElement("section");
           item.className = "selection-item";
 
@@ -860,12 +923,17 @@
         progressCount.textContent = `${answered} / 10`;
         progressFill.style.width = `${percentage}%`;
         progressTrack.setAttribute("aria-valuenow", answered);
-        submitButton.disabled = selected === 0;
+        submitButton.disabled = selected === 0 || isSubmitting;
         progressHint.textContent = selected === 0
           ? "Choose one answer for questions 1–8; select all that apply for 9–10."
           : `${selected} answer${selected === 1 ? "" : "s"} selected. Questions 9–10 allow multiple selections.`;
 
-        if (hasSubmitted && selected > 0) renderResults();
+        if (hasSubmitted && selected > 0) {
+          renderResults();
+          if (JSON.stringify(getAssessmentPayload()) !== lastSubmittedPayload) {
+            submissionStatus.textContent = "Assessment changed locally. Select View summary to send another record.";
+          }
+        }
         if (selected === 0) {
           hasSubmitted = false;
           resultCard.hidden = true;
@@ -873,17 +941,39 @@
       }
 
       form.addEventListener("change", updateProgress);
-      form.addEventListener("submit", (event) => {
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (getSelectionsCount() === 0) return;
+        if (getSelectionsCount() === 0 || isSubmitting) return;
+        const payload = getAssessmentPayload();
+        lastSubmittedPayload = JSON.stringify(payload);
         hasSubmitted = true;
         renderResults();
         resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        isSubmitting = true;
+        submissionStatus.textContent = "Sending assessment...";
+        updateProgress();
+        try {
+          await fetch(appsScriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            credentials: "include",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+          submissionStatus.textContent = "Request sent. This page cannot confirm that Google Sheets saved it.";
+        } catch {
+          submissionStatus.textContent = "Could not send the assessment. Check your connection and try again.";
+        } finally {
+          isSubmitting = false;
+          updateProgress();
+        }
       });
 
       resetButton.addEventListener("click", () => {
         form.reset();
         hasSubmitted = false;
+        lastSubmittedPayload = "";
+        submissionStatus.textContent = "";
         resultCard.hidden = true;
         updateProgress();
         document.querySelector("#page-title").scrollIntoView({ behavior: "smooth" });
